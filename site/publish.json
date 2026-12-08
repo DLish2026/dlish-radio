@@ -1,5 +1,5 @@
 {
- "build_id": "b7ce88b95b2f8d23",
+ "build_id": "1f4ed875b7ca8b84",
  "tracks": 806,
  "latest": "2026-12-08T07:46:26+00:00",
  "source_sha": "96e42e207331",
@@ -10,6 +10,8 @@
   "app.js",
   "assets/favicon-192.png",
   "assets/favicon-32.png",
+  "assets/living-soul-loop.mp4",
+  "assets/living-soul-poster.jpg",
   "assets/logo-400.jpg",
   "assets/og.jpg",
   "consent.js",

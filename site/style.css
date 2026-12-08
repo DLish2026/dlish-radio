@@ -286,3 +286,23 @@ body.is-playing .row.now .eq{display:flex}
 .about .about-links{font-size:13px;color:var(--mut)}
 .about .about-links a{color:#9cf}
 @media (max-width:480px){.wm b{letter-spacing:.1em;font-size:15px}.scfollow{padding:8px 11px;font-size:12px;gap:5px}.scfollow svg{width:16px;height:16px}}
+
+/* ===== featured video (Living Soul): silent loop in the hero's empty right side; tap plays the track in the widget ===== */
+.fv{margin:12px 0 0;display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.fv-vid{position:relative;flex:none;width:72px;height:96px;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff22}
+.fv video,.fv-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fv-poster{display:none}
+.fv-badge{position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:9px;line-height:1;padding-left:1px;background:#000a;color:#fff;box-shadow:0 0 0 1px #fff6}
+.fv-vid:hover .fv-badge,.fv-vid:focus-visible .fv-badge{background:var(--ac);color:#06080b}
+.fv-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.fv-cap{font:700 14px/1.25 var(--serif);color:var(--txt);text-align:left;padding:2px 0}
+.fv-cap:hover{color:#fff;text-decoration:underline}
+.fv-sc{font-size:12.5px;color:#ffb38a;font-weight:700;text-decoration:none}
+.fv-sc:hover{color:#fff;text-decoration:underline}
+.fv button:focus-visible,.fv a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (min-width:980px){
+  .fv{grid-column:2;grid-row:1;justify-self:end;align-self:start;z-index:2;margin:14px 0 0;width:172px;flex-direction:column;align-items:stretch;gap:8px;padding:8px 8px 10px;border-radius:20px;box-shadow:0 14px 40px #0009,0 0 40px color-mix(in srgb,var(--ac) 18%,transparent)}
+  .fv-vid{width:100%;height:auto;aspect-ratio:3/4;border-radius:14px}
+  .fv-text{padding:0 4px}
+}
+@media (prefers-reduced-motion:reduce){.fv video{display:none}.fv-poster{display:block}}

@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Play all 806 tracks by D-Lish, an AI-assisted electronic music project from Nuneaton, UK: deep house, afro house, tech house and more, new on SoundCloud most nights.">
 <meta name="twitter:image" content="https://dlishradio.com/assets/og.jpg">
 <link rel="preconnect" href="https://w.soundcloud.com">
-<link rel="stylesheet" href="style.css?v=b51e8d5f">
+<link rel="stylesheet" href="style.css?v=a7dec5c5">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -46,6 +46,19 @@
         <button class="btn" id="playNewest">▶ Play newest first</button>
       </div>
     </div>
+
+  <!-- ============ FEATURED VIDEO (silent loop; tap plays the track in the widget below) ============ -->
+  <aside class="fv" id="featured" data-track-id="2452179876" data-track-url="https://soundcloud.com/space5-850693145/living-soul-d-lish-deep-house" data-track-title="Living Soul" aria-label="Featured: Living Soul">
+    <button type="button" class="fv-vid fv-play" aria-label="Living Soul — tap to play">
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/living-soul-poster.jpg" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="assets/living-soul-loop.mp4" type="video/mp4"></video>
+      <img class="fv-poster" src="assets/living-soul-poster.jpg" alt="Silent loop from the Living Soul dance video" width="400" height="710" loading="lazy" decoding="async">
+      <span class="fv-badge" aria-hidden="true">▶</span>
+    </button>
+    <div class="fv-text">
+      <button type="button" class="fv-cap fv-play">Living Soul — tap to play</button>
+      <a class="fv-sc" data-ev="featured_link_click" data-loc="featured" href="https://soundcloud.com/space5-850693145/living-soul-d-lish-deep-house" target="_blank" rel="noopener">Listen on SoundCloud ↗</a>
+    </div>
+  </aside>
 
   <!-- ============ DECK (now playing) ============ -->
   <section class="deck" id="deck" aria-label="Now playing">
@@ -142,7 +155,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://w.soundcloud.com/player/api.js" defer></script>
-<script src="consent.js?v=b51e8d5f" defer></script>
-<script src="app.js?v=b51e8d5f" defer></script>
+<script src="consent.js?v=a7dec5c5" defer></script>
+<script src="app.js?v=a7dec5c5" defer></script>
 </body>
 </html>

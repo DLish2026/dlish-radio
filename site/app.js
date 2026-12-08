@@ -58,7 +58,7 @@ function init() {
   $('#bNext').innerHTML = IC.next; $('#bPrev').innerHTML = IC.prev; $('#bShuffle').innerHTML = IC.shuffle; $('#bShare').innerHTML = IC.share;
   const saved = localStorage.getItem('dl_shuffle'); S.shuffle = saved === null ? true : saved === '1'; syncShuffle();
   const prof = META.soundcloud_profile || 'https://soundcloud.com/space5-850693145';
-  ['#scFollow', '#scFollow2'].forEach(s => { const a = $(s); if (a) a.href = prof; });
+  ['#scFollow', '#scCatalogue', '#footCatalogue'].forEach(s => { const a = $(s); if (a) a.href = prof; });
 
   // series shelf
   const sh = [{ name: '', label: 'All series', n: META.count }].concat(META.series.map(s => ({ name: s.name, label: s.name, n: s.n, first: s.first, last: s.last })));

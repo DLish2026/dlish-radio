@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>D-Lish Radio — all D-Lish tracks, one endless set</title>
-<meta name="description" content="Play all 806 D-Lish tracks back to back: continuous play, shuffle, filter by series, genre and mood. Official SoundCloud player.">
+<meta name="description" content="Play all 806 tracks by D-Lish, an AI-assisted electronic music project from Nuneaton, UK: deep house, afro house, tech house and more, new on SoundCloud most nights.">
 <meta name="theme-color" content="#07080b">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-192.png">
@@ -13,15 +13,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="D-Lish Radio">
 <meta property="og:title" content="D-Lish Radio — all D-Lish tracks, one endless set">
-<meta property="og:description" content="Play all 806 D-Lish tracks back to back: continuous play, shuffle, filter by series, genre and mood. Official SoundCloud player.">
+<meta property="og:description" content="Play all 806 tracks by D-Lish, an AI-assisted electronic music project from Nuneaton, UK: deep house, afro house, tech house and more, new on SoundCloud most nights.">
 <meta property="og:image" content="https://dlishradio.com/assets/og.jpg">
 <meta property="og:url" content="https://dlishradio.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="D-Lish Radio — all D-Lish tracks, one endless set">
-<meta name="twitter:description" content="Play all 806 D-Lish tracks back to back: continuous play, shuffle, filter by series, genre and mood. Official SoundCloud player.">
+<meta name="twitter:description" content="Play all 806 tracks by D-Lish, an AI-assisted electronic music project from Nuneaton, UK: deep house, afro house, tech house and more, new on SoundCloud most nights.">
 <meta name="twitter:image" content="https://dlishradio.com/assets/og.jpg">
 <link rel="preconnect" href="https://w.soundcloud.com">
-<link rel="stylesheet" href="style.css?v=2a8751ca">
+<link rel="stylesheet" href="style.css?v=4b3cd81e">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -51,8 +51,8 @@
         <iframe id="sc" title="SoundCloud player" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"></iframe>
         <div class="sc-actions">
           <a id="scLink" class="sc-link" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Open this track on SoundCloud ↗</a>
-          <a id="scFollow2" class="sc-link" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Follow D-Lish on SoundCloud ↗</a>
         </div>
+        <a id="scCatalogue" class="sc-catalogue" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Browse the full D-Lish catalogue on SoundCloud ↗</a>
         <p class="like-hint">Like a track with the ♥ button inside the SoundCloud player.</p>
       </div>
       <div class="platter-wrap">
@@ -79,6 +79,10 @@
         <button class="ib" id="bShare" aria-label="Share this track"></button>
       </div>
       <p class="queue-note" id="queueNote">Continuous play is on: when a track ends, the next one starts.</p>
+      <details class="about" id="about" open>
+        <summary><h2>About D-Lish</h2></summary>
+        <p>D-Lish is an AI-assisted electronic music project from Nuneaton, UK. New tracks drop on SoundCloud most nights, across deep house, afro house, tech house and more, with 806 released so far. D-Lish Radio plays the whole catalogue back to back through SoundCloud's official player.</p>
+      </details>
     </div>
   </section>
 
@@ -118,7 +122,8 @@
     <p class="empty" id="empty" hidden>Nothing matches that — try clearing a filter.</p>
 
     <footer class="foot">
-      <p>Plays via the official SoundCloud player. All music © D-Lish. Play counts are a nightly snapshot.</p>
+      <p><a id="footCatalogue" class="foot-catalogue" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Browse the full D-Lish catalogue on SoundCloud ↗</a></p>
+      <p>D-Lish is an AI-assisted electronic music project from Nuneaton, UK. Plays via the official SoundCloud player. All music © D-Lish. Play counts are a nightly snapshot.</p>
       <p id="footMeta"></p>
     </footer>
   </section>
@@ -132,6 +137,6 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://w.soundcloud.com/player/api.js" defer></script>
-<script src="app.js?v=2a8751ca" defer></script>
+<script src="app.js?v=4b3cd81e" defer></script>
 </body>
 </html>

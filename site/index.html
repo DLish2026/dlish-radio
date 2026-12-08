@@ -6,6 +6,8 @@
 <title>D-Lish Radio — all D-Lish tracks, one endless set</title>
 <meta name="description" content="Play all 806 tracks by D-Lish, an AI-assisted electronic music project from Nuneaton, UK: deep house, afro house, tech house and more, new on SoundCloud most nights.">
 <meta name="theme-color" content="#07080b">
+<meta name="dl-ga4" content="">
+<meta name="dl-root" content="./">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/favicon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,7 +23,7 @@
 <meta name="twitter:description" content="Play all 806 tracks by D-Lish, an AI-assisted electronic music project from Nuneaton, UK: deep house, afro house, tech house and more, new on SoundCloud most nights.">
 <meta name="twitter:image" content="https://dlishradio.com/assets/og.jpg">
 <link rel="preconnect" href="https://w.soundcloud.com">
-<link rel="stylesheet" href="style.css?v=4b3cd81e">
+<link rel="stylesheet" href="style.css?v=6c8be728">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -31,13 +33,14 @@
     <img src="assets/logo-400.jpg" width="44" height="44" alt="D-Lish">
     <span class="wm"><b>D-LISH RADIO</b><small>Every D-Lish track. One endless set.</small></span>
   </a>
-  <a class="scfollow" id="scFollow" href="https://soundcloud.com/space5-850693145" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14.5V12M5 15V10M8 15.5V8M11 15.5V6.5M14 15.5V6c3-.4 6 1.5 6 4.5 1.7 0 3 1.2 3 2.7S21.700 15.500 20 15.500H14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Follow on SoundCloud</span></a>
+  <a class="scfollow" id="scFollow" data-ev="soundcloud_follow_click" data-loc="header" href="https://soundcloud.com/space5-850693145" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14.5V12M5 15V10M8 15.5V8M11 15.5V6.5M14 15.5V6c3-.4 6 1.5 6 4.5 1.7 0 3 1.2 3 2.7S21.700 15.500 20 15.500H14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Follow on SoundCloud</span></a>
 </header>
 
+<noscript><div class="noscript">D-Lish Radio needs JavaScript to run its player. You can still listen to every D-Lish track directly on <a href="https://soundcloud.com/space5-850693145">SoundCloud</a>.</div></noscript>
 <main class="wrap">
     <div class="hero">
       <h2>Every drop.<br><em>One endless set.</em></h2>
-      <p>New D-Lish tracks land every night. Pick a series, a genre or a mood, then let it run. Tracks play on, one after another.</p>
+      <p>New D-Lish tracks land on SoundCloud most nights. Pick a series, a genre or a mood, then let it run. Tracks play on, one after another.</p>
       <div class="hero-actions">
         <button class="btn primary cta" id="shuffleAll">⤮ Shuffle everything</button>
         <button class="btn" id="playNewest">▶ Play newest first</button>
@@ -52,7 +55,7 @@
         <div class="sc-actions">
           <a id="scLink" class="sc-link" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Open this track on SoundCloud ↗</a>
         </div>
-        <a id="scCatalogue" class="sc-catalogue" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Browse the full D-Lish catalogue on SoundCloud ↗</a>
+        <a id="scCatalogue" class="sc-catalogue" data-ev="catalogue_link_click" data-loc="player" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Browse the full D-Lish catalogue on SoundCloud ↗</a>
         <p class="like-hint">Like a track with the ♥ button inside the SoundCloud player.</p>
       </div>
       <div class="platter-wrap">
@@ -122,8 +125,9 @@
     <p class="empty" id="empty" hidden>Nothing matches that — try clearing a filter.</p>
 
     <footer class="foot">
-      <p><a id="footCatalogue" class="foot-catalogue" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Browse the full D-Lish catalogue on SoundCloud ↗</a></p>
+      <p><a id="footCatalogue" class="foot-catalogue" data-ev="catalogue_link_click" data-loc="footer" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Browse the full D-Lish catalogue on SoundCloud ↗</a></p>
       <p>D-Lish is an AI-assisted electronic music project from Nuneaton, UK. Plays via the official SoundCloud player. All music © D-Lish. Play counts are a nightly snapshot.</p>
+      <nav class="foot-nav" aria-label="Site"><a href="about/">About</a><a href="privacy/">Privacy &amp; cookies</a><a href="contact/">Contact</a><a href="privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
       <p id="footMeta"></p>
     </footer>
   </section>
@@ -137,6 +141,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://w.soundcloud.com/player/api.js" defer></script>
-<script src="app.js?v=4b3cd81e" defer></script>
+<script src="consent.js?v=6c8be728" defer></script>
+<script src="app.js?v=6c8be728" defer></script>
 </body>
 </html>

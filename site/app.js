@@ -217,6 +217,9 @@ function setInitialIframe(t) {
   const f = $('#sc'); if (f.src && f.src !== 'about:blank') return;
   f.src = playerSrc(t.u); attachWidget(f);
 }
+// analytics events (no-ops unless the visitor accepted analytics AND a GA4 ID is configured; see consent.js)
+let evStarted = null; const ev30 = new Set();
+function track(name, t) { if (window.dlTrack) window.dlTrack(name, { track_id: t.id, track_title: t.t, series: t.s }); }
 function attachWidget(f) {
   const go = () => {
     widget = SC.Widget(f);
@@ -225,6 +228,7 @@ function attachWidget(f) {
         ready = true;
         widget.bind(SC.Widget.Events.PLAY, () => {
           sessionStarted = true;           // a play only ever starts from the visitor (our buttons need a tap; the widget's own button is a tap)
+          if (cur && cur.id !== evStarted) { evStarted = cur.id; track('listen_start', cur); }
           playing = true; skipsInRow = 0; lastProgressAt = Date.now(); syncPlay();
           widget.getDuration(d => { duration = d; $('#tLen').textContent = fmtT(d); });
         });
@@ -238,6 +242,7 @@ function attachWidget(f) {
         widget.bind(SC.Widget.Events.PLAY_PROGRESS, e => {
           const p = e.currentPosition || 0;
           if (p !== lastPos) { lastPos = p; lastProgressAt = Date.now(); }
+          if (p >= 30000 && cur && !ev30.has(cur.id)) { ev30.add(cur.id); track('listen_30s', cur); }
           $('#barFill').style.width = (e.relativePosition * 100) + '%'; $('#tNow').textContent = fmtT(p);
         });
         if (SC.Widget.Events.ERROR) widget.bind(SC.Widget.Events.ERROR, () => recover('error'));

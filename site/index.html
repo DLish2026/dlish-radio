@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>D-Lish Radio — all D-Lish tracks, one endless set</title>
+<meta name="description" content="Play all 806 D-Lish tracks back to back: continuous play, shuffle, filter by series, genre and mood. Official SoundCloud player.">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://dlishradio.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="D-Lish Radio">
+<meta property="og:title" content="D-Lish Radio — all D-Lish tracks, one endless set">
+<meta property="og:description" content="Play all 806 D-Lish tracks back to back: continuous play, shuffle, filter by series, genre and mood. Official SoundCloud player.">
+<meta property="og:image" content="https://dlishradio.com/assets/og.jpg">
+<meta property="og:url" content="https://dlishradio.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="D-Lish Radio — all D-Lish tracks, one endless set">
+<meta name="twitter:description" content="Play all 806 D-Lish tracks back to back: continuous play, shuffle, filter by series, genre and mood. Official SoundCloud player.">
+<meta name="twitter:image" content="https://dlishradio.com/assets/og.jpg">
+<link rel="preconnect" href="https://w.soundcloud.com">
+<link rel="stylesheet" href="style.css?v=2a8751ca">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="D-Lish Radio">
+    <img src="assets/logo-400.jpg" width="44" height="44" alt="D-Lish">
+    <span class="wm"><b>D-LISH RADIO</b><small>Every D-Lish track. One endless set.</small></span>
+  </a>
+  <a class="scfollow" id="scFollow" href="https://soundcloud.com/space5-850693145" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14.5V12M5 15V10M8 15.5V8M11 15.5V6.5M14 15.5V6c3-.4 6 1.5 6 4.5 1.7 0 3 1.2 3 2.7S21.700 15.500 20 15.500H14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Follow on SoundCloud</span></a>
+</header>
+
+<main class="wrap">
+    <div class="hero">
+      <h2>Every drop.<br><em>One endless set.</em></h2>
+      <p>New D-Lish tracks land every night. Pick a series, a genre or a mood, then let it run. Tracks play on, one after another.</p>
+      <div class="hero-actions">
+        <button class="btn primary cta" id="shuffleAll">⤮ Shuffle everything</button>
+        <button class="btn" id="playNewest">▶ Play newest first</button>
+      </div>
+    </div>
+
+  <!-- ============ DECK (now playing) ============ -->
+  <section class="deck" id="deck" aria-label="Now playing">
+    <div class="deck-body" id="deckBody">
+      <div class="sc">
+        <iframe id="sc" title="SoundCloud player" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"></iframe>
+        <div class="sc-actions">
+          <a id="scLink" class="sc-link" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Open this track on SoundCloud ↗</a>
+          <a id="scFollow2" class="sc-link" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Follow D-Lish on SoundCloud ↗</a>
+        </div>
+        <p class="like-hint">Like a track with the ♥ button inside the SoundCloud player.</p>
+      </div>
+      <div class="platter-wrap">
+        <div class="platter" id="platter">
+          <div class="grooves"></div>
+          <div class="label" id="label"></div>
+          <div class="spindle"></div>
+        </div>
+        <div class="arm" aria-hidden="true"></div>
+      </div>
+      <div class="np">
+        <p class="eyebrow" id="npEyebrow">Now spinning</p>
+        <h1 id="npTitle">D-Lish</h1>
+        <p class="np-sub" id="npSub">806 tracks · press play or shuffle everything</p>
+        <div class="chips tiny" id="npChips"></div>
+      </div>
+      <div class="bar" id="bar" role="slider" aria-label="Seek" tabindex="0"><i id="barFill"></i></div>
+      <div class="times"><span id="tNow">0:00</span><span id="tLen">0:00</span></div>
+      <div class="transport">
+        <button class="ib" id="bShuffle" aria-pressed="false" aria-label="Shuffle"></button>
+        <button class="ib" id="bPrev" aria-label="Previous track"></button>
+        <button class="ib big" id="bPlay" aria-label="Play or pause"></button>
+        <button class="ib" id="bNext" aria-label="Next track"></button>
+        <button class="ib" id="bShare" aria-label="Share this track"></button>
+      </div>
+      <p class="queue-note" id="queueNote">Continuous play is on: when a track ends, the next one starts.</p>
+    </div>
+  </section>
+
+  <!-- ============ CRATE (browse) ============ -->
+  <section class="crate" aria-label="Browse tracks">
+    <div class="shelf-label">Series</div>
+    <div class="series" id="series" role="list"></div>
+
+    <div class="tools" id="tools">
+      <label class="search"><span class="sr">Search</span>
+        <input id="q" type="search" placeholder="Search titles, genres, tags…" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="seg" id="sort" role="tablist" aria-label="Sort">
+        <button data-sort="newest" class="on">Newest</button>
+        <button data-sort="plays">Most played</button>
+        <button data-sort="oldest">Oldest</button>
+        <button data-sort="az">A–Z</button>
+      </div>
+    </div>
+    <div class="shelf-label">Genre</div>
+    <div class="chips scroll" id="genres"></div>
+    <div class="shelf-label">Mood</div>
+    <div class="chips scroll" id="moods"></div>
+    <details class="more"><summary>More tags</summary><div class="chips wrapc" id="tags"></div></details>
+
+    <div class="setbar" id="setbar">
+      <div class="set-info"><b id="setCount">0 tracks</b><span id="setDesc"></span></div>
+      <div class="set-actions">
+        <button class="btn sm" id="clear" hidden>✕ Clear</button>
+        <button class="btn sm" id="shuffleSet">⤮ Shuffle these</button>
+        <button class="btn sm primary" id="playSet">▶ Play these</button>
+      </div>
+    </div>
+
+    <ol class="tracks" id="tracks"></ol>
+    <div class="sentinel" id="sentinel" aria-hidden="true"></div>
+    <p class="empty" id="empty" hidden>Nothing matches that — try clearing a filter.</p>
+
+    <footer class="foot">
+      <p>Plays via the official SoundCloud player. All music © D-Lish. Play counts are a nightly snapshot.</p>
+      <p id="footMeta"></p>
+    </footer>
+  </section>
+</main>
+<div class="idle" id="idle" role="dialog" aria-modal="true" aria-labelledby="idleT" hidden>
+  <div class="idle-card">
+    <h2 id="idleT">Still listening?</h2>
+    <p>You've been listening for a while without touching the page, so we paused the music.</p>
+    <div class="idle-actions"><button class="btn primary" id="idleYes">Yes, keep playing</button><button class="btn" id="idleNo">Stop for now</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://w.soundcloud.com/player/api.js" defer></script>
+<script src="app.js?v=2a8751ca" defer></script>
+</body>
+</html>

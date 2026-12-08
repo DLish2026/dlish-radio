@@ -150,6 +150,7 @@ function bind() {
   $('#clear').onclick = () => { Object.assign(S, { series: '', genre: '', mood: '', tag: '', q: '' }); $('#q').value = ''; apply(); };
   $('#playSet').onclick = () => startQueue(LIST.map(t => t.id), 0, { shuffle: false });
   $('#shuffleSet').onclick = () => startQueue(LIST.map(t => t.id), -1, { shuffle: true });
+  bindFeatured();
   $('#shuffleAll').onclick = () => { ['series', 'genre', 'mood', 'tag', 'q'].forEach(k => S[k] = ''); $('#q').value = ''; apply(); startQueue(LIST.map(t => t.id), -1, { shuffle: true }); };
   $('#playNewest').onclick = () => { S.sort = 'newest'; ['series', 'genre', 'mood', 'tag', 'q'].forEach(k => S[k] = ''); $('#q').value = ''; apply(); startQueue(LIST.map(t => t.id), 0, { shuffle: false }); };
   $('#bShuffle').onclick = () => { S.shuffle = !S.shuffle; localStorage.setItem('dl_shuffle', S.shuffle ? '1' : '0'); bag = []; syncShuffle(); toast(S.shuffle ? 'Shuffle on' : 'Shuffle off — playing in order'); };
@@ -173,6 +174,30 @@ function startFromHere() { // first tap on next/prev with nothing started: begin
   const ids = LIST.map(t => t.id); const i = cur ? Math.max(0, ids.indexOf(cur.id)) : 0;
   startQueue(ids, i, { keepShuffle: true });
 }
+/* ---------- featured video card: silent visual loop only; a tap picks the featured track like any row ---------- */
+function bindFeatured() {
+  const fv = $('#featured'); if (!fv) return;
+  const vid = fv.querySelector('video');
+  if (vid) {
+    vid.muted = true; vid.defaultMuted = true; vid.volume = 0;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => { if (calm.matches) { vid.removeAttribute('autoplay'); vid.pause(); } else if (vid.paused && tabVisible()) vid.play().catch(() => {}); };
+    sync(); if (calm.addEventListener) calm.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', () => { if (!tabVisible()) vid.pause(); else sync(); });
+  }
+  fv.querySelectorAll('.fv-play').forEach(b => b.addEventListener('click', () => {
+    const id = fv.dataset.trackId; let t = BY.get(id);
+    if (!t) {   // not in the catalogue list: load its SoundCloud URL into the same widget
+      const ttl = fv.dataset.trackTitle || 'Featured track';
+      t = { id: id || 'featured', t: ttl, ft: ttl, s: 'D-Lish', g: [], tg: [], m: [], u: fv.dataset.trackUrl, d: '', p: null, a: null, c: 0, _q: ttl.toLowerCase() };
+      BY.set(t.id, t);
+    }
+    const ids = ALL.map(x => x.id); if (!ids.includes(t.id)) ids.unshift(t.id);
+    track('featured_video_click', t);
+    startQueue(ids, ids.indexOf(t.id), { keepShuffle: true });
+  }));
+}
+
 function syncShuffle() { $('#bShuffle').classList.toggle('on', S.shuffle); $('#bShuffle').setAttribute('aria-pressed', S.shuffle); }
 
 /* ---------- queue (no looping) ---------- */

@@ -2,6 +2,12 @@
    Nothing from Google loads unless (a) a Measurement ID is configured AND (b) the visitor taps Accept.
    Choice is remembered in localStorage ('dl_consent' = 'granted' | 'denied'). */
 (function () {
+  // Self-healing HTTPS: on plain http, hop to https only once a valid certificate answers (no loop, no broken page).
+  if (location.protocol === 'http:' && /(^|\.)dlishradio\.com$/.test(location.hostname) && window.fetch) {
+    fetch('https://' + location.host + '/publish.json', { mode: 'no-cors', cache: 'no-store' })
+      .then(function () { location.replace('https://' + location.host + location.pathname + location.search + location.hash); })
+      .catch(function () {});
+  }
   var meta = document.querySelector('meta[name="dl-ga4"]');
   var ID = meta ? (meta.getAttribute('content') || '').trim() : '';
   if (!/^G-[A-Z0-9]{4,}$/.test(ID)) ID = '';

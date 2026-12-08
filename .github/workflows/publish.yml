@@ -1,0 +1,52 @@
+# D-Lish Radio: publish site/ (on main) to the gh-pages branch that GitHub Pages serves.
+# Binary files are stored on main as base64 text because the publishing bot pushes text only:
+# covers + share pages as one tar.gz per release day (site/packs/<day>.tgz.b64), other images as
+# "<file>.b64". This job unpacks/decodes them. It runs only when site/publish.json
+# changes, which the bot pushes LAST, so a half-pushed batch is never published.
+# Uses only the built-in, short-lived GITHUB_TOKEN. No other secrets.
+name: Publish D-Lish Radio
+on:
+  push:
+    branches: [main]
+    paths: ['site/publish.json', '.github/workflows/publish.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode binary files
+        run: |
+          set -euo pipefail
+          rm -rf out && cp -r site out
+          for p in out/packs/*.tgz.b64; do [ -e "$p" ] || continue; base64 -d "$p" | tar -xz -C out; done
+          rm -rf out/packs
+          n=0
+          while IFS= read -r -d '' f; do base64 -d "$f" > "${f%.b64}"; rm "$f"; n=$((n+1)); done < <(find out -name '*.b64' -print0)
+          echo "unpacked day packs; decoded $n other binary files"
+          test -s out/index.html && test -s out/CNAME && test -s out/tracks.json
+          python3 - <<'PY'
+          import json, os, sys
+          m = json.load(open("out/publish.json"))
+          missing = [p for p in m.get("files", []) if not os.path.exists(os.path.join("out", p))]
+          if missing:
+              print("missing files, refusing to publish:", len(missing), missing[:10]); sys.exit(1)
+          print("all", len(m.get("files", [])), "files present; build", m.get("build_id"))
+          PY
+      - name: Push to gh-pages
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd out
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Publish ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

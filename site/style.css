@@ -282,3 +282,7 @@ body.is-playing .row.now .eq{display:flex}
 .doc a{color:#9cf}
 .doc .back{display:inline-block;margin-top:18px}
 .doc .updated{color:var(--mut);font-size:13px}
+
+.about .about-links{font-size:13px;color:var(--mut)}
+.about .about-links a{color:#9cf}
+@media (max-width:480px){.wm b{letter-spacing:.1em;font-size:15px}.scfollow{padding:8px 11px;font-size:12px;gap:5px}.scfollow svg{width:16px;height:16px}}

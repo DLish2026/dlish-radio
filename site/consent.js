@@ -1,6 +1,9 @@
-/* D-Lish Radio: our own cookie-consent banner + optional GA4 (Consent Mode v2).
-   Nothing from Google loads unless (a) a Measurement ID is configured AND (b) the visitor taps Accept.
-   Choice is remembered in localStorage ('dl_consent' = 'granted' | 'denied'). */
+/* D-Lish Radio: our own cookie-consent banner + GA4 with Consent Mode v2 "advanced" (since 11 Dec 2026).
+   If a Measurement ID is configured, gtag.js loads on every page with consent defaults DENIED, so visits and
+   listens are counted with cookieless pings (no analytics cookies). Tapping Accept grants analytics_storage
+   (cookie-based analytics). Reject, or ignoring the banner, keeps everything denied. Ad signals stay denied always.
+   Choice is remembered in localStorage ('dl_consent' = 'granted' | 'denied'); a returning visitor who accepted
+   gets the grant straight away, before gtag.js loads. */
 (function () {
   // Self-healing HTTPS: on plain http, hop to https only once a valid certificate answers (no loop, no broken page).
   if (location.protocol === 'http:' && /(^|\.)dlishradio\.com$/.test(location.hostname) && window.fetch) {
@@ -17,11 +20,23 @@
   function gtag() { window.dataLayer.push(arguments); }
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-  function loadGA() {
+  function clearGaCookies() {   // leaving Accept: remove any Google Analytics cookies this site set
+    try {
+      var host = location.hostname, parts = host.split('.'), domains = ['', host, '.' + host];
+      if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (/^(_ga|_gid|_gat)/.test(n)) domains.forEach(function (d) {
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    } catch (e) {}
+  }
+  function loadGA() {   // loads gtag.js with consent defaults denied (cookieless); grants analytics only if Accept was stored
     if (!ID || gaOn) return;
     gaOn = true; window.gtag = gtag;
-    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
-    gtag('consent', 'update', { analytics_storage: 'granted' });
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });
+    if (get() === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
     document.head.appendChild(s);
@@ -42,16 +57,16 @@
       bar.addEventListener('click', function (e) {
         var b = e.target.closest('[data-c]'); if (!b) return;
         var v = b.getAttribute('data-c'); set(v); bar.hidden = true;
-        if (v === 'granted') loadGA();
-        else if (gaOn) gtag('consent', 'update', { analytics_storage: 'denied' });
+        if (v === 'granted') { if (!gaOn) loadGA(); else gtag('consent', 'update', { analytics_storage: 'granted' }); }
+        else if (gaOn) { gtag('consent', 'update', { analytics_storage: 'denied' }); clearGaCookies(); }
       });
       document.body.appendChild(bar);
     }
     bar.hidden = false;
   }
   function init() {
-    var c = get();
-    if (c === 'granted') loadGA(); else if (c !== 'denied') show();
+    loadGA();
+    if (get() !== 'granted' && get() !== 'denied') show();
     document.addEventListener('click', function (e) {
       var s = e.target.closest('[data-cookie-settings]');
       if (s) { e.preventDefault(); show(); return; }

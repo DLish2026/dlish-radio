@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>D-Lish Radio — all D-Lish tracks, one endless set</title>
+<meta name="description" content="Play all 934 tracks by D-Lish, an AI-assisted electronic music project from Nuneaton, UK: deep house, afro house, tech house and more, new on SoundCloud most nights.">
+<meta name="theme-color" content="#07080b">
+<meta name="dl-ga4" content="G-RGBJ558VJB">
+<meta name="dl-root" content="./">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://dlishradio.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="D-Lish Radio">
+<meta property="og:title" content="D-Lish Radio — all D-Lish tracks, one endless set">
+<meta property="og:description" content="Play all 934 tracks by D-Lish, an AI-assisted electronic music project from Nuneaton, UK: deep house, afro house, tech house and more, new on SoundCloud most nights.">
+<meta property="og:image" content="https://dlishradio.com/assets/og.jpg">
+<meta property="og:url" content="https://dlishradio.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="D-Lish Radio — all D-Lish tracks, one endless set">
+<meta name="twitter:description" content="Play all 934 tracks by D-Lish, an AI-assisted electronic music project from Nuneaton, UK: deep house, afro house, tech house and more, new on SoundCloud most nights.">
+<meta name="twitter:image" content="https://dlishradio.com/assets/og.jpg">
+<link rel="preconnect" href="https://w.soundcloud.com">
+<link rel="stylesheet" href="style.css?v=15da8338">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="D-Lish Radio">
+    <img src="assets/logo-400.jpg" width="44" height="44" alt="D-Lish">
+    <span class="wm"><b>D-LISH RADIO</b><small>Every D-Lish track. One endless set.</small></span>
+  </a>
+  <a class="scfollow" id="scFollow" data-ev="soundcloud_follow_click" data-loc="header" href="https://soundcloud.com/space5-850693145" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14.5V12M5 15V10M8 15.5V8M11 15.5V6.5M14 15.5V6c3-.4 6 1.5 6 4.5 1.7 0 3 1.2 3 2.7S21.700 15.500 20 15.500H14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Follow on SoundCloud</span></a>
+</header>
+
+<noscript><div class="noscript">D-Lish Radio needs JavaScript to run its player. You can still listen to every D-Lish track directly on <a href="https://soundcloud.com/space5-850693145">SoundCloud</a>.</div></noscript>
+<main class="wrap">
+    <div class="hero">
+      <h2>Every drop.<br><em>One endless set.</em></h2>
+      <p>New D-Lish tracks land on SoundCloud most nights. Pick a series, a genre or a mood, then let it run. Tracks play on, one after another.</p>
+      <div class="hero-actions">
+        <button class="btn primary cta" id="shuffleAll">⤮ Shuffle everything</button>
+        <button class="btn" id="playNewest">▶ Play newest first</button>
+      </div>
+    </div>
+
+  <!-- ============ FEATURED VIDEO (silent loop; tap plays the track in the widget below) ============ -->
+  <aside class="fv" id="featured" data-track-id="2452179876" data-track-url="https://soundcloud.com/space5-850693145/living-soul-d-lish-deep-house" data-track-title="Living Soul" aria-label="Featured: Living Soul">
+    <button type="button" class="fv-vid fv-play" aria-label="Living Soul — tap to play">
+      <video muted loop playsinline autoplay preload="metadata" poster="assets/living-soul-poster.jpg" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="assets/living-soul-loop.mp4" type="video/mp4"></video>
+      <img class="fv-poster" src="assets/living-soul-poster.jpg" alt="Silent loop from the Living Soul dance video" width="400" height="710" loading="lazy" decoding="async">
+      <span class="fv-badge" aria-hidden="true">▶</span>
+    </button>
+    <div class="fv-text">
+      <button type="button" class="fv-cap fv-play">Living Soul — tap to play</button>
+      <a class="fv-sc" data-ev="featured_link_click" data-loc="featured" href="https://soundcloud.com/space5-850693145/living-soul-d-lish-deep-house" target="_blank" rel="noopener">Listen on SoundCloud ↗</a>
+    </div>
+  </aside>
+
+  <!-- ============ DECK (now playing) ============ -->
+  <section class="deck" id="deck" aria-label="Now playing">
+    <div class="deck-body" id="deckBody">
+      <div class="sc">
+        <iframe id="sc" title="SoundCloud player" width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"></iframe>
+        <div class="sc-actions">
+          <a id="scLink" class="sc-link" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Open this track on SoundCloud ↗</a>
+        </div>
+        <a id="scCatalogue" class="sc-catalogue" data-ev="catalogue_link_click" data-loc="player" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Browse the full D-Lish catalogue on SoundCloud ↗</a>
+        <p class="like-hint">Like a track with the ♥ button inside the SoundCloud player.</p>
+      </div>
+      <div class="platter-wrap">
+        <div class="platter" id="platter">
+          <div class="grooves"></div>
+          <div class="label" id="label"></div>
+          <div class="spindle"></div>
+        </div>
+        <div class="arm" aria-hidden="true"></div>
+      </div>
+      <div class="np">
+        <p class="eyebrow" id="npEyebrow">Now spinning</p>
+        <h1 id="npTitle">D-Lish</h1>
+        <p class="np-sub" id="npSub">934 tracks · press play or shuffle everything</p>
+        <div class="chips tiny" id="npChips"></div>
+      </div>
+      <div class="bar" id="bar" role="slider" aria-label="Seek" tabindex="0"><i id="barFill"></i></div>
+      <div class="times"><span id="tNow">0:00</span><span id="tLen">0:00</span></div>
+      <div class="transport">
+        <button class="ib" id="bShuffle" aria-pressed="false" aria-label="Shuffle"></button>
+        <button class="ib" id="bPrev" aria-label="Previous track"></button>
+        <button class="ib big" id="bPlay" aria-label="Play or pause"></button>
+        <button class="ib" id="bNext" aria-label="Next track"></button>
+        <button class="ib" id="bShare" aria-label="Share this track"></button>
+      </div>
+      <p class="queue-note" id="queueNote">Continuous play is on: when a track ends, the next one starts.</p>
+      <details class="about" id="about" open>
+        <summary><h2>About D-Lish</h2></summary>
+        <p>D-Lish is an AI-assisted electronic music project from Nuneaton, UK. New tracks drop on SoundCloud most nights, across deep house, afro house, tech house and more, with 934 released so far. D-Lish Radio plays the whole catalogue back to back through SoundCloud's official player.</p>
+        <p class="about-links"><a href="about/">More about D-Lish</a> · <a href="privacy/">Privacy &amp; cookies</a> · <a href="contact/">Contact</a></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ CRATE (browse) ============ -->
+  <section class="crate" aria-label="Browse tracks">
+    <div class="shelf-label">Series</div>
+    <div class="series" id="series" role="list"></div>
+
+    <div class="tools" id="tools">
+      <label class="search"><span class="sr">Search</span>
+        <input id="q" type="search" placeholder="Search titles, genres, tags…" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="seg" id="sort" role="tablist" aria-label="Sort">
+        <button data-sort="newest" class="on">Newest</button>
+        <button data-sort="plays">Most played</button>
+        <button data-sort="oldest">Oldest</button>
+        <button data-sort="az">A–Z</button>
+      </div>
+    </div>
+    <div class="shelf-label">Genre</div>
+    <div class="chips scroll" id="genres"></div>
+    <div class="shelf-label">Mood</div>
+    <div class="chips scroll" id="moods"></div>
+    <details class="more"><summary>More tags</summary><div class="chips wrapc" id="tags"></div></details>
+
+    <div class="setbar" id="setbar">
+      <div class="set-info"><b id="setCount">0 tracks</b><span id="setDesc"></span></div>
+      <div class="set-actions">
+        <button class="btn sm" id="clear" hidden>✕ Clear</button>
+        <button class="btn sm" id="shuffleSet">⤮ Shuffle these</button>
+        <button class="btn sm primary" id="playSet">▶ Play these</button>
+      </div>
+    </div>
+
+    <ol class="tracks" id="tracks"></ol>
+    <div class="sentinel" id="sentinel" aria-hidden="true"></div>
+    <p class="empty" id="empty" hidden>Nothing matches that — try clearing a filter.</p>
+
+    <footer class="foot">
+      <p><a id="footCatalogue" class="foot-catalogue" data-ev="catalogue_link_click" data-loc="footer" target="_blank" rel="noopener" href="https://soundcloud.com/space5-850693145">Browse the full D-Lish catalogue on SoundCloud ↗</a></p>
+      <p>D-Lish is an AI-assisted electronic music project from Nuneaton, UK. Plays via the official SoundCloud player. All music © D-Lish. Play counts are a nightly snapshot.</p>
+      <nav class="foot-nav" aria-label="Site"><a href="about/">About</a><a href="privacy/">Privacy &amp; cookies</a><a href="contact/">Contact</a><a href="privacy/#cookies" data-cookie-settings>Cookie settings</a></nav>
+      <p id="footMeta"></p>
+    </footer>
+  </section>
+</main>
+<div class="idle" id="idle" role="dialog" aria-modal="true" aria-labelledby="idleT" hidden>
+  <div class="idle-card">
+    <h2 id="idleT">Still listening?</h2>
+    <p>You've been listening for a while without touching the page, so we paused the music.</p>
+    <div class="idle-actions"><button class="btn primary" id="idleYes">Yes, keep playing</button><button class="btn" id="idleNo">Stop for now</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://w.soundcloud.com/player/api.js" defer></script>
+<script src="consent.js?v=15da8338" defer></script>
+<script src="app.js?v=15da8338" defer></script>
+</body>
+</html>
